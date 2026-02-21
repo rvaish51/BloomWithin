@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bloom Within</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Quicksand:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #bfe4f3;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    font-weight: 500;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #5a4a78;
+}
+
+/* Title */
+.title {
+    text-align: center;
+    font-size: 48px;
+    color: #5a4a78;
+    margin: 30px 0;
+}
+
+/* Layout */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    padding: 0 60px;
+    align-items: start;
+}
+
+/* Purple Info Boxes */
+.info-box {
+    background-color: #5a4a78;
+    border-radius: 25px;
+    height: 220px;
+    padding: 25px;
+    color: white;
+    font-size: 18px;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+}
+
+/* Headings */
+.section-title {
+    font-size: 26px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+/* Quiz Button */
+.quiz-btn {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 35px;
+    border-radius: 25px;
+    border: none;
+    background-color: #e7d9ff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* DID YOU KNOW */
+.did-you-know {
+    text-align: center;
+    font-size: 26px;
+    margin-top: 30px;
+}
+
+.did-you-know span {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+/* Challenge of the Day */
+.challenge {
+    background-color: #f7b7c9;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 30px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 22px;
+}
+
+.challenge h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* Image Box */
+.image-box {
+    width: 100%;
+    height: 260px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Feedback */
+.feedback-section {
+    margin-top: 20px;
+}
+
+.feedback-section h3 {
+    font-size: 26px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 20px;
+    font-family: 'Patrick Hand', cursive;
+    border: 2px solid #5a4a78;
+    resize: none;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #5a4a78;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="#">Home</a> <a href="EM.html">Emotion<span lang="en-in"> </span>Guide</a>
+	<a href="dailychallenges.html">Daily Challenges</a>
+	<a href="moodtracker.html">Mood Tracker</a> <a href="achievements.html">Track your achievements</a>
+</div>
+
+<h1 class="title">Bloom Within</h1>
+
+<div class="container">
+
+    <!-- Left Column -->
+    <div>
+        <h2 class="section-title">Our aim and mission</h2>
+        <div class="info-box">
+            Bloom Within helps students understand their emotions, practice self-care, and build healthy mental habits through simple daily activities.
+        </div>
+
+        <div class="challenge">
+            <h3>Challenge of the Day</h3>
+            <p>Compliment yourself for one thing you did well today.</p>
+        </div>
+    </div>
+
+    <!-- Middle Column -->
+    <div>
+        <h2 class="section-title">Why this quiz helps</h2>
+        <div class="info-box">
+            The quiz helps you recognize how you’re feeling, reflect on your emotions, and get gentle guidance to improve your mental well-being.
+        </div>
+
+          <a href="quiz.html">
+        <button class="quiz-btn">Take Quiz</button>
+    </a>
+
+        <div class="did-you-know">
+            DID YOU KNOW<br>
+            Deep breathing reduces stress by<br>
+            <span>40%</span>
+        </div>
+    </div>
+
+    <!-- Right Column -->
+    <div>
+        <div class="image-box">
+            <img alt="" height="934" src="image1.png" width="875">
+        </div>
+
+        <div class="feedback-section">
+            <h3>Feedback</h3>
+
+            <form id="feedbackForm">
+                <textarea id="feedback" placeholder="Write down your feedback..."></textarea>
+                <button class="submit-btn" type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("feedback").value = "";
+});
+</script>
+
+</body>
+</html>

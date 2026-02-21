@@ -1,0 +1,282 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emotion Guide | Bloom Within</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-color: #cbeaf6;
+    --primary-purple: #5a4a78;
+    --light-purple: #e7d9ff;
+    --pink: #f8b9c8;
+    --white: #ffffff;
+    --black: #000000;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    text-align: center;
+    padding: 20px;
+}
+
+.navbar a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: var(--primary-purple);
+    font-weight: 500;
+}
+
+/* TITLE */
+.title {
+    text-align: center;
+    font-size: 42px;
+    color: var(--primary-purple);
+    margin-bottom: 30px;
+}
+
+/* GRID */
+.emotion-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 0 30px 40px;
+}
+
+/* COLUMN */
+.emotion-column {
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 15px;
+    border: 2px solid var(--primary-purple);
+}
+
+/* HEADER */
+.emotion-header {
+    background-color: var(--primary-purple);
+    color: var(--white);
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+/* LABEL */
+.section-label {
+    background-color: var(--light-purple);
+    font-weight: 600;
+    padding: 6px;
+    margin-top: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* TEXT */
+.emotion-text {
+    font-size: 14px;
+    padding: 6px;
+    line-height: 1.4;
+}
+
+/* QUOTE */
+.quote {
+    background-color: var(--pink);
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+/* RESOURCE */
+.resource a {
+    color: var(--primary-purple);
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+/* BACK & NEXT BUTTONS */
+.nav-buttons {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.nav-buttons button {
+    background-color: var(--primary-purple);
+    color: var(--white);
+    border: none;
+    padding: 12px 30px;
+    margin: 0 15px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.nav-buttons button:hover {
+    background-color: #463a63;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="homefinal.html">Home</a>
+    <a href="emotion-guide.html">Emotion Guide</a>
+	<a href="dailychallenges.html">Daily Challenges</a>
+	<a href="moodtracker.html">Mood Tracker</a> <a href="achievements.html">Track your achievements</a>
+</div>
+
+<h1 class="title">Emotion Guides</h1>
+
+<div class="emotion-grid">
+
+<!-- SAD -->
+<div class="emotion-column">
+    <div class="emotion-header">Sad</div>
+
+    <div class="section-label">What is it?</div>
+    <div class="emotion-text">
+        Sadness is a natural emotion connected to loss, disappointment, or emotional pain.
+    </div>
+
+    <div class="section-label">Why does it happen?</div>
+    <div class="emotion-text">
+        It can be caused by stress, failure, loneliness, or feeling overwhelmed.
+    </div>
+
+    <div class="section-label">How common is it?</div>
+    <div class="emotion-text">
+        Very common — everyone experiences sadness at different times.
+    </div>
+
+    <div class="section-label">Motivational Quote</div>
+    <div class="quote">
+        “It’s okay to feel sad. Healing begins when you allow yourself to feel.”
+    </div>
+
+    <div class="section-label">Resources</div>
+    <div class="resource">
+        <a href="https://www.youtube.com/watch?v=ZToicYcHIOU" target="_blank">
+            Coping with sadness – guided video
+        </a>
+    </div>
+</div>
+
+<!-- SHAME -->
+<div class="emotion-column">
+    <div class="emotion-header">Shame</div>
+
+    <div class="section-label">What is it?</div>
+    <div class="emotion-text">
+        Shame is feeling bad about who you are rather than something you did.
+    </div>
+
+    <div class="section-label">Why does it happen?</div>
+    <div class="emotion-text">
+        It often comes from fear of judgment, comparison, or unrealistic expectations.
+    </div>
+
+    <div class="section-label">How common is it?</div>
+    <div class="emotion-text">
+        Very common, especially among teenagers.
+    </div>
+
+    <div class="section-label">Motivational Quote</div>
+    <div class="quote">
+        “You are not your mistakes. You are learning.”
+    </div>
+
+    <div class="section-label">Resources</div>
+    <div class="resource">
+        <a href="https://www.youtube.com/watch?v=psN1DORYYV0" target="_blank">
+            Overcoming shame & self-criticism
+        </a>
+    </div>
+</div>
+
+<!-- ANXIETY -->
+<div class="emotion-column">
+    <div class="emotion-header">Anxiety</div>
+
+    <div class="section-label">What is it?</div>
+    <div class="emotion-text">
+        Anxiety is excessive worry or fear about future events.
+    </div>
+
+    <div class="section-label">Why does it happen?</div>
+    <div class="emotion-text">
+        It is often triggered by stress, pressure, overthinking, or uncertainty.
+    </div>
+
+    <div class="section-label">How common is it?</div>
+    <div class="emotion-text">
+        Extremely common, especially among students.
+    </div>
+
+    <div class="section-label">Motivational Quote</div>
+    <div class="quote">
+        “You have survived every hard day so far.”
+    </div>
+
+    <div class="section-label">Resources</div>
+    <div class="resource">
+        <a href="https://www.youtube.com/watch?v=inpok4MKVLM" target="_blank">
+            5-minute breathing exercise
+        </a>
+    </div>
+</div>
+
+<!-- LONELINESS -->
+<div class="emotion-column">
+    <div class="emotion-header">Loneliness</div>
+
+    <div class="section-label">What is it?</div>
+    <div class="emotion-text">
+        Loneliness is feeling emotionally disconnected from others.
+    </div>
+
+    <div class="section-label">Why does it happen?</div>
+    <div class="emotion-text">
+        It can occur due to isolation, lack of support, or feeling misunderstood.
+    </div>
+
+    <div class="section-label">How common is it?</div>
+    <div class="emotion-text">
+        Very common, especially during teenage years.
+    </div>
+
+    <div class="section-label">Motivational Quote</div>
+    <div class="quote">
+        “You are not alone, even when it feels that way.”
+    </div>
+
+    <div class="section-label">Resources</div>
+    <div class="resource">
+        <a href="https://www.youtube.com/watch?v=J4eB6KczZ4A" target="_blank">
+            Coping with loneliness
+        </a>
+    </div>
+</div>
+
+</div>
+
+<!-- BACK & NEXT BUTTONS -->
+<div class="nav-buttons">
+    <button onclick="window.location.href='homefinal.html'">Back</button>
+    <button onclick="window.location.href='dailychallenges.html'">Next</button>
+</div>
+</body>
+</html>

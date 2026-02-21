@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bloom Within - Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #A9C7D8;
+    color: #4B3F72;
+}
+
+nav {
+    text-align: center;
+    padding: 20px;
+    font-weight: 500;
+}
+
+nav a {
+    margin: 0 20px;
+    text-decoration: none;
+    color: #4B3F72;
+}
+
+h1 {
+    text-align: center;
+    font-size: 48px;
+    margin-top: 20px;
+}
+
+.quiz-container {
+    width: 60%;
+    margin: 40px auto;
+    background-color: #5B4A7C;
+    padding: 40px;
+    border-radius: 30px;
+    color: white;
+}
+
+.question {
+    margin-bottom: 25px;
+}
+
+button {
+    background-color: #CDB4DB;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.result {
+    margin-top: 30px;
+    font-size: 20px;
+    font-weight: 500;
+    background-color: #E6D6F0;
+    color: #4B3F72;
+    padding: 20px;
+    border-radius: 20px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="homefinal.html">Home</a> <a href="EM.html">Emotion Guide</a>
+	<a href="dailychallenges.html">Daily Challenges</a>
+	<a href="moodtracker.html">Mood Tracker</a>
+	<a href="achievements.html">Track your achievements</a>
+</nav>
+
+<h1>Bloom Within Quiz</h1>
+
+<div class="quiz-container">
+    
+    <div class="question">
+        <p>1. How have you been feeling lately?</p>
+        <select id="q1">
+            <option value="sad">Low or unmotivated</option>
+            <option value="anxious">Restless or worried</option>
+            <option value="lonely">Disconnected from others</option>
+            <option value="shame">Guilty or embarrassed</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <p>2. What thought appears most often?</p>
+        <select id="q2">
+            <option value="sad">Nothing feels exciting anymore</option>
+            <option value="anxious">Something might go wrong</option>
+            <option value="lonely">No one understands me</option>
+            <option value="shame">I should have done better</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <p>3. How do you react under stress?</p>
+        <select id="q3">
+            <option value="sad">Withdraw and stay quiet</option>
+            <option value="anxious">Overthink and panic</option>
+            <option value="lonely">Avoid people</option>
+            <option value="shame">Blame myself</option>
+        </select>
+    </div>
+
+    <button onclick="calculateResult()">Finish Quiz</button>
+
+    <div id="result" class="result"></div>
+
+</div>
+
+<script>
+function calculateResult() {
+    let answers = [
+        document.getElementById("q1").value,
+        document.getElementById("q2").value,
+        document.getElementById("q3").value
+    ];
+
+    let count = { sad:0, anxious:0, lonely:0, shame:0 };
+
+    answers.forEach(answer => {
+        count[answer]++;
+    });
+
+    let resultEmotion = Object.keys(count).reduce((a, b) => count[a] > count[b] ? a : b);
+
+    let message = "";
+
+    if(resultEmotion === "sad") {
+        message = "You may be feeling Sad. You might feel low energy or unmotivated. Try small self-care activities and gentle routines.";
+    }
+    else if(resultEmotion === "anxious") {
+        message = "You may be feeling Anxious. You might experience worry or overthinking. Breathing exercises and grounding techniques can help.";
+    }
+    else if(resultEmotion === "lonely") {
+        message = "You may be feeling Lonely. You might feel disconnected from others. Reaching out to someone you trust can make a difference.";
+    }
+    else {
+        message = "You may be feeling Shame. You might be holding guilt or self-blame. Remember that mistakes are part of growth.";
+    }
+
+    let resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = message;
+}
+</script>
+
+</body>
+</html>

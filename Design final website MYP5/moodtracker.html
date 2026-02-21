@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mood Tracker | Bloom Within</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-color: #cbeaf6;
+    --primary-purple: #5a4a78;
+    --light-purple: #e7d9ff;
+    --pink: #f8b9c8;
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    text-align: center;
+    padding: 20px;
+}
+
+.navbar a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: var(--primary-purple);
+    font-weight: 500;
+}
+
+/* TITLE */
+.title {
+    text-align: center;
+    font-size: 40px;
+    color: var(--primary-purple);
+    margin-bottom: 25px;
+}
+
+/* CARD */
+.card {
+    width: 80%;
+    margin: auto;
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 25px;
+    border: 2px solid var(--primary-purple);
+}
+
+/* HEADER */
+.card h2 {
+    background-color: var(--primary-purple);
+    color: var(--white);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 0;
+}
+
+/* LABELS & INPUTS */
+label {
+    font-weight: 600;
+    display: block;
+    margin-top: 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    font-family: 'Poppins', sans-serif;
+}
+
+textarea {
+    height: 130px;
+    resize: none;
+}
+
+/* BUTTONS */
+.button-row {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.button-row button {
+    background-color: var(--primary-purple);
+    color: var(--white);
+    border: none;
+    padding: 10px 25px;
+    margin: 0 10px;
+    font-size: 15px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.button-row button:hover {
+    background-color: #463a63;
+}
+
+/* BOOK NAV */
+.book-nav {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--primary-purple);
+}
+
+/* NAV BUTTONS */
+.nav-buttons {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.nav-buttons button {
+    background-color: var(--primary-purple);
+    color: var(--white);
+    border: none;
+    padding: 12px 30px;
+    margin: 0 15px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="homefinal.html">Home</a> <a href="EM.html">Emotion Guide</a>
+	<a href="dailychallenges.html">Daily Challenges</a>
+	<a href="moodtracker.html">Mood Tracker</a> <a href="achievements.html">Track your achievements</a>
+</div>
+
+<h1 class="title">Mood Journal</h1>
+
+<div class="card">
+    <h2>Daily Entry</h2>
+
+    <label>Date</label>
+    <input type="date" id="date">
+
+    <label>Mood</label>
+    <select id="mood">
+        <option>Happy</option>
+        <option>Calm</option>
+        <option>Sad</option>
+        <option>Anxious</option>
+        <option>Lonely</option>
+        <option>Overwhelmed</option>
+    </select>
+
+    <label>What happened today?</label>
+    <textarea id="thoughts"></textarea>
+
+    <label>One thing you did well today</label>
+    <textarea id="win"></textarea>
+
+    <div class="button-row">
+        <button onclick="saveEntry()">Submit Entry</button>
+    </div>
+
+    <div class="book-nav">
+        <button onclick="prevEntry()">⬅ Previous</button>
+        <span id="pageInfo"></span>
+        <button onclick="nextEntry()">Next ➡</button>
+    </div>
+</div>
+
+<!-- BACK & NEXT -->
+<div class="nav-buttons">
+    <button onclick="window.location.href='dailychallenges.html'">Back</button>
+    <button onclick="window.location.href='achievements.html'">Next</button>
+</div>
+
+
+<script>
+let entries = JSON.parse(localStorage.getItem("moodEntries")) || [];
+let currentIndex = entries.length;
+
+function saveEntry() {
+    const entry = {
+        date: document.getElementById("date").value,
+        mood: document.getElementById("mood").value,
+        thoughts: document.getElementById("thoughts").value,
+        win: document.getElementById("win").value
+    };
+
+    if (!entry.date || !entry.thoughts) {
+        alert("Please fill the date and journal entry.");
+        return;
+    }
+
+    entries.push(entry);
+    localStorage.setItem("moodEntries", JSON.stringify(entries));
+    currentIndex = entries.length;
+
+    clearForm();
+    updatePageInfo();
+}
+
+function clearForm() {
+    document.getElementById("date").value = "";
+    document.getElementById("thoughts").value = "";
+    document.getElementById("win").value = "";
+}
+
+function loadEntry(index) {
+    if (index < 0 || index >= entries.length) return;
+
+    const entry = entries[index];
+    document.getElementById("date").value = entry.date;
+    document.getElementById("mood").value = entry.mood;
+    document.getElementById("thoughts").value = entry.thoughts;
+    document.getElementById("win").value = entry.win;
+}
+
+function prevEntry() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        loadEntry(currentIndex);
+        updatePageInfo();
+    }
+}
+
+function nextEntry() {
+    if (currentIndex < entries.length - 1) {
+        currentIndex++;
+        loadEntry(currentIndex);
+        updatePageInfo();
+    } else {
+        clearForm();
+        currentIndex = entries.length;
+        updatePageInfo();
+    }
+}
+
+function updatePageInfo() {
+    document.getElementById("pageInfo").innerText =
+        entries.length === 0 ? "No entries yet" :
+        "Entry " + (currentIndex + 1) + " of " + entries.length;
+}
+
+updatePageInfo();
+</script>
+
+</body>
+</html>

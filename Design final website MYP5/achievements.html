@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Achievements | Bloom Within</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-color: #cbeaf6;
+    --primary-purple: #5a4a78;
+    --light-purple: #e7d9ff;
+    --pink: #f8b9c8;
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    text-align: center;
+    padding: 20px;
+}
+
+.navbar a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: var(--primary-purple);
+    font-weight: 500;
+}
+
+/* TITLE */
+.title {
+    text-align: center;
+    font-size: 40px;
+    color: var(--primary-purple);
+    margin-bottom: 25px;
+}
+
+/* CONTAINER */
+.container {
+    width: 85%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+/* CARD */
+.card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    border: 2px solid var(--primary-purple);
+}
+
+/* HEADER */
+.card h2 {
+    background-color: var(--primary-purple);
+    color: var(--white);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 0;
+}
+
+/* TEXT */
+.text {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+/* CHECKLIST */
+.checklist {
+    background-color: var(--light-purple);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.checklist-item {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* INPUT */
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    font-family: 'Poppins', sans-serif;
+    resize: none;
+}
+
+/* MOTIVATION */
+.motivation {
+    background-color: var(--pink);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* NAV BUTTONS */
+.nav-buttons {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.nav-buttons button {
+    background-color: var(--primary-purple);
+    color: var(--white);
+    border: none;
+    padding: 12px 30px;
+    margin: 0 15px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.nav-buttons button:hover {
+    background-color: #463a63;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="homefinal.html">Home</a> <a href="EM.html">Emotion Guide</a>
+	<a href="dailychallenges.html">Daily Challenges</a>
+	<a href="moodtracker.html">Mood Tracker</a> <a href="achievements.html">Track your achievements</a>
+</div>
+
+<h1 class="title">Your Achievements & Growth</h1>
+
+<div class="container">
+
+<!-- ACHIEVEMENTS -->
+<div class="card">
+    <h2>Daily Achievements</h2>
+
+    <div class="checklist">
+        <div class="checklist-item">
+            <input type="checkbox"> I showed up even when it was hard
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox"> I managed my emotions better today
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox"> I tried a coping strategy
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox"> I completed a daily challenge
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox"> I asked for help or support
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox"> I was kind to myself
+        </div>
+    </div>
+
+    <div class="motivation">
+        “Progress isn’t loud — it’s built quietly every day.”
+    </div>
+</div>
+
+<!-- REFLECTION -->
+<div class="card">
+    <h2>Weekly Reflection</h2>
+
+    <div class="text">
+        Take a moment to reflect on your growth. You don’t need to be perfect — just honest.
+    </div>
+
+    <textarea placeholder="What are you proud of this week? What helped you grow emotionally?"></textarea>
+
+    <div class="motivation">
+        “Small steps taken consistently lead to big change.”
+    </div>
+</div>
+
+</div>
+
+<!-- BACK & NEXT -->
+<div class="nav-buttons">
+    <button onclick="window.location.href='moodtracker.html'">Back</button>
+    <button onclick="window.location.href='homefinal.html'">Next</button>
+</div>
+
+</body>
+</html>
